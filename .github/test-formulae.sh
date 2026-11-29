@@ -29,7 +29,17 @@ formulae=$(brew ruby -e "puts Tap.fetch('${tap}').formula_names")
 
 # The formulae only: brew's actionlint configuration would reject this tap's
 # own workflow variables (vars.CI_RUNS_ON).
-brew style "$(brew --repository "$tap")/Formula"
+#
+# `--except-cops` replaces brew's default exclusion rather than adding to it, so
+# FormulaAuditStrict has to be repeated here (`brew audit --strict` below covers
+# it). Homebrew/SingleUseMethod asks for a private method called once to be
+# inlined, and cargo-dist writes `target_triple` and `install_binary_aliases!`
+# that way into every formula it generates, so the offence returns with each
+# release. A tap's own .rubocop.yml cannot silence it: for a tap `brew style`
+# passes `--config Library/tap_rubocop_style.yml`, which inherits Homebrew's
+# config and never reads the tap's.
+brew style --except-cops FormulaAuditStrict,Homebrew/SingleUseMethod \
+  "$(brew --repository "$tap")/Formula"
 
 for formula in $formulae; do
   # The release workflow of vericto/vericto-cli pushes the formula before it
