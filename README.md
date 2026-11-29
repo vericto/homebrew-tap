@@ -1,7 +1,7 @@
 # Vericto Homebrew tap
 
 [Homebrew](https://brew.sh) formulae for the
-[Vericto CLI](https://github.com/vericto/vericto-cli) (`vericto`), which checks
+[Vericto CLI](https://github.com/vericto/cli) (`vericto`), which checks
 SQL against your Vericto workspace's security rules before it runs. Supported:
 macOS (Apple silicon and Intel) and Linux (arm64 and x86_64).
 
@@ -47,19 +47,24 @@ place (or `$XDG_CONFIG_HOME/vericto/`); delete that directory to remove them.
 ## How the download is verified
 
 - **SHA-256 in the formula.** `Formula/vericto.rb` points at the release
-  archives on [GitHub Releases](https://github.com/vericto/vericto-cli/releases)
+  archives on [GitHub Releases](https://github.com/vericto/cli/releases)
   (on Linux, the static musl builds) and pins each one by its SHA-256, the
   value in the release's `sha256.sum`. Homebrew refuses to install an archive
   that does not match. The release workflow checks every pinned SHA-256
   against `sha256.sum` before it pushes the formula here.
 - **Build attestation.** Every release archive carries a Sigstore-backed GitHub
-  attestation that ties it to the vericto/vericto-cli repository, its release
+  attestation that ties it to the CLI repository, its release
   workflow and the commit it was built from. To check the archive Homebrew
   downloaded (needs the [GitHub CLI](https://cli.github.com) 2.49 or later):
 
   ```bash
-  gh attestation verify "$(brew --cache vericto/tap/vericto)" --repo vericto/vericto-cli
+  gh attestation verify "$(brew --cache vericto/tap/vericto)" --repo vericto/cli
   ```
+
+  The CLI repository was renamed from `vericto/vericto-cli` to `vericto/cli` in
+  2.4.1. The attestation certificate records the repository path the archive was
+  built under, and that path is not rewritten by the rename, so verify 2.4.0 and
+  earlier with `--repo vericto/vericto-cli` instead.
 
 ## How this tap is maintained
 
@@ -68,7 +73,7 @@ in the CLI's release workflow and pushed to `main` here by its
 `homebrew-publish` job, which needs approval of the CLI repository's `prod`
 environment. Do not edit `Formula/vericto.rb` by hand: the next release
 replaces it. Fixes to the formula belong in
-[vericto/vericto-cli](https://github.com/vericto/vericto-cli)
+[vericto/cli](https://github.com/vericto/cli)
 (`dist-workspace.toml` and `.github/workflows/homebrew-publish.yml`).
 
 [`tests`](.github/workflows/tests.yml) audits, installs and tests each formula
@@ -89,7 +94,7 @@ the [BSD 2-Clause License](LICENSE), the license of Homebrew's own formulae.
 The Vericto CLI that the formula installs is a separate program,
 licensed by version. From 2.0.0 it is open source under the [GNU Affero
 General Public License, version 3
-only](https://github.com/vericto/vericto-cli/blob/main/LICENSE)
+only](https://github.com/vericto/cli/blob/main/LICENSE)
 (`AGPL-3.0-only`), and free to use in production, including commercially; a
 commercial license from Vericto S.A.S.
 ([legal@vericto.com](mailto:legal@vericto.com)) is available for closed or
@@ -99,6 +104,6 @@ for 1.10.0 to 1.13.3, and the Elastic License 2.0 for 1.9.0 and earlier. The
 formula's `license` line says which: vericto-cli's release generates it from
 the CLI's `Cargo.toml`, so it reads `FSL-1.1-ALv2` in the 1.10.0 to 1.13.3
 formulae and `AGPL-3.0-only` from the 2.0.0 formula on. See the CLI's
-[LICENSING.md](https://github.com/vericto/vericto-cli/blob/main/LICENSING.md).
+[LICENSING.md](https://github.com/vericto/cli/blob/main/LICENSING.md).
 The licenses grant no right to the Vericto name or logo; see
 [TRADEMARKS.md](TRADEMARKS.md).

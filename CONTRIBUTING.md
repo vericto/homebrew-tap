@@ -1,7 +1,7 @@
 # Contributing to the Vericto Homebrew tap
 
 Thanks for your interest in the Vericto Homebrew tap. This repository only
-packages the [Vericto CLI](https://github.com/vericto/vericto-cli) for Homebrew;
+packages the [Vericto CLI](https://github.com/vericto/cli) for Homebrew;
 its files are under the [BSD 2-Clause License](LICENSE).
 
 ## Code of Conduct
@@ -23,10 +23,10 @@ What does not:
   approval of the CLI repository's `prod` environment. Do not edit it by hand:
   the next release replaces it. A fix to the formula (URLs, checksums, the
   `test do` block, install steps) belongs in
-  [vericto/vericto-cli](https://github.com/vericto/vericto-cli), in
+  [vericto/cli](https://github.com/vericto/cli), in
   `dist-workspace.toml` or `.github/workflows/homebrew-publish.yml`.
 - **The CLI itself** (flags, output, exit codes) →
-  [vericto-cli issues](https://github.com/vericto/vericto-cli/issues/new/choose).
+  [vericto-cli issues](https://github.com/vericto/cli/issues/new/choose).
 
 A problem that only shows up through Homebrew (an install, checksum or upgrade
 failure) can be opened here as an issue.
@@ -62,9 +62,9 @@ disabled.
 ## Releases
 
 This repository has no releases or changelog of its own. Each
-[vericto-cli release](https://github.com/vericto/vericto-cli/releases) (a
+[vericto-cli release](https://github.com/vericto/cli/releases) (a
 `vX.Y.Z` tag there) publishes the new formula to `main` here; its changes are
-in the CLI's [CHANGELOG](https://github.com/vericto/vericto-cli/blob/main/CHANGELOG.md).
+in the CLI's [CHANGELOG](https://github.com/vericto/cli/blob/main/CHANGELOG.md).
 
 ## Reporting security issues
 
@@ -105,7 +105,7 @@ The files in this repository are under the [BSD 2-Clause License](LICENSE). The
 Vericto CLI that the formula installs is a separate program,
 licensed by version. From 2.0.0 it is open source under the [GNU Affero
 General Public License, version 3
-only](https://github.com/vericto/vericto-cli/blob/main/LICENSE)
+only](https://github.com/vericto/cli/blob/main/LICENSE)
 (`AGPL-3.0-only`), and free to use in production, including commercially; a
 commercial license from Vericto S.A.S.
 ([legal@vericto.com](mailto:legal@vericto.com)) is available for closed or
@@ -115,6 +115,6 @@ for 1.10.0 to 1.13.3, and the Elastic License 2.0 for 1.9.0 and earlier. The
 formula's `license` line says which: vericto-cli's release generates it from
 the CLI's `Cargo.toml`, so it reads `FSL-1.1-ALv2` in the 1.10.0 to 1.13.3
 formulae and `AGPL-3.0-only` from the 2.0.0 formula on. See the CLI's
-[LICENSING.md](https://github.com/vericto/vericto-cli/blob/main/LICENSING.md).
+[LICENSING.md](https://github.com/vericto/cli/blob/main/LICENSING.md).
 The licenses grant no right to the Vericto name or logo; see
 [TRADEMARKS.md](TRADEMARKS.md).

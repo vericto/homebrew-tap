@@ -4,8 +4,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: Report a bug or request a feature in the Vericto CLI
-    url: https://github.com/vericto/vericto-cli/issues/new/choose
+    url: https://github.com/vericto/cli/issues/new/choose
     about: The CLI's code, flags and output live in vericto-cli.
   - name: Report a security vulnerability
-    url: https://github.com/vericto/vericto-cli/security/advisories/new
+    url: https://github.com/vericto/cli/security/advisories/new
     about: Report it privately (or email security@vericto.com) instead of in a public issue. See SECURITY.md.
