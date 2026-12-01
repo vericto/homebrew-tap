@@ -3,22 +3,22 @@ class Vericto < Formula
   homepage "https://vericto.com"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/vericto/cli/releases/download/v2.4.1/vericto-cli-aarch64-apple-darwin.tar.xz"
-      sha256 "6a492842352ef7044422b337a941536c1f823950652669f22abd2b58cf9d303e"
+      url "https://github.com/vericto/cli/releases/download/v2.4.2/vericto-cli-aarch64-apple-darwin.tar.xz"
+      sha256 "91612b76bfd6d225846d4873d02129440d955f26782ade5d7e542144ef22e36b"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/vericto/cli/releases/download/v2.4.1/vericto-cli-x86_64-apple-darwin.tar.xz"
-      sha256 "fd33ff1b4c16c475e1c6f41c782b9ba8af98431e2bf8f89aa1b09598e59c17a2"
+      url "https://github.com/vericto/cli/releases/download/v2.4.2/vericto-cli-x86_64-apple-darwin.tar.xz"
+      sha256 "6469b34640ce2f155093dc65af008897be380fce44f2a4b7d447e55f46db6526"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/vericto/cli/releases/download/v2.4.1/vericto-cli-aarch64-unknown-linux-musl.tar.xz"
-      sha256 "c5ab93adeab3f0bc166364db5b9614257981a85719b9995946a664fb3fc08f87"
+      url "https://github.com/vericto/cli/releases/download/v2.4.2/vericto-cli-aarch64-unknown-linux-musl.tar.xz"
+      sha256 "cd1686b59f677759c6ec4338d28393747f76263527b648c8ec7c2bc03ee64903"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/vericto/cli/releases/download/v2.4.1/vericto-cli-x86_64-unknown-linux-musl.tar.xz"
-      sha256 "1787106371b82ea9e92479b0cc7eb34b28a98bd35004a3bc3e4db2f072f08fb5"
+      url "https://github.com/vericto/cli/releases/download/v2.4.2/vericto-cli-x86_64-unknown-linux-musl.tar.xz"
+      sha256 "4ff618afe10a07552e62de151a74db47b337c49d973b15e5c69c4b71d30b2ba5"
     end
   end
   license "AGPL-3.0-only"
