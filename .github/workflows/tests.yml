@@ -3,7 +3,7 @@
 # binaries, so any glibc works) and macOS arm64 and x86_64. The steps are in
 # .github/test-formulae.sh.
 #
-# Formulae land here from the vericto/vericto-cli release workflow
+# Formulae land here from the vericto/cli release workflow
 # (.github/workflows/homebrew-publish.yml there), which pushes the formula to
 # main shortly before the GitHub release is announced; the script waits for
 # the release archives instead of failing on a 404.
@@ -17,7 +17,7 @@
 # workflow), to save billed minutes; once public it runs on every push and pull
 # request.
 #
-# Actions are pinned to full commit SHAs, as in vericto/vericto-cli;
+# Actions are pinned to full commit SHAs, as in vericto/cli;
 # Dependabot (.github/dependabot.yml) keeps them current.
 name: tests
 
