@@ -3,22 +3,22 @@ class VerictoProxy < Formula
   homepage "https://vericto.com"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/vericto/proxy/releases/download/v5.2.2/vericto-proxy-aarch64-apple-darwin.tar.xz"
-      sha256 "abf5d75b4bbd986419f174cf7af57e392e2042247504214a93e55b39e298524d"
+      url "https://github.com/vericto/proxy/releases/download/v5.2.3/vericto-proxy-aarch64-apple-darwin.tar.xz"
+      sha256 "973480327abef7f468bb5bfcbbda5f6f9efa1fa2721bfa477ac0e482ee0d9019"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/vericto/proxy/releases/download/v5.2.2/vericto-proxy-x86_64-apple-darwin.tar.xz"
-      sha256 "a5fb14d87714b2bfd97250f8eafd714d771c7a072e87879e48ff9a01821ac820"
+      url "https://github.com/vericto/proxy/releases/download/v5.2.3/vericto-proxy-x86_64-apple-darwin.tar.xz"
+      sha256 "6020cb4ae7a00fb64cb2ee1c086084c0912943595b87d11516d6e52112914558"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/vericto/proxy/releases/download/v5.2.2/vericto-proxy-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "5553c976f9a9eeee7e10c2a6c70a89f057c93f745958557d2ed749cd9bed404c"
+      url "https://github.com/vericto/proxy/releases/download/v5.2.3/vericto-proxy-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "4834b4132121d02535fb846be015591f523e03006e00d2bf8b35b76b5a3afb31"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/vericto/proxy/releases/download/v5.2.2/vericto-proxy-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "29c57906a28e7a4216b62c5b9aad3a7425b5184f7be1965a5bcf6e4aa915860e"
+      url "https://github.com/vericto/proxy/releases/download/v5.2.3/vericto-proxy-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "fb634322a239144ad620d1000af643085caf764dfe68c26ae35a1abaf1428ebb"
     end
   end
   license "AGPL-3.0-only"
